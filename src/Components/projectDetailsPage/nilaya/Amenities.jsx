@@ -56,17 +56,6 @@ export default function Aminities() {
     setErrors({ ...errors, [name]: "" });
   };
 
-  // ----- PDF Download -----
-  const downloadEmptyPDF = () => {
-    const blob = new Blob([" "], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = "/Nilaya.pdf";
-    a.download = "Nilaya.pdf";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   // ----- SUBMIT -----
   const handleSubmit = async () => {
     let newErrors = {};
@@ -107,12 +96,17 @@ export default function Aminities() {
           message: "",
         });
 
-        if (isOpen1) downloadEmptyPDF();
+        const wantsBrochure = isOpen1;
 
         setIsOpen(false);
         setIsOpen1(false);
 
-        window.location.href = "/thankyou";
+        // The brochure is downloaded from the thank-you page. Triggering it here
+        // (after an async request, right before navigating away) is blocked or
+        // cancelled by many mobile browsers.
+        window.location.href = wantsBrochure
+          ? "/thankyou?brochure=nilaya"
+          : "/thankyou";
       }
     } catch (err) {
       console.error(err);

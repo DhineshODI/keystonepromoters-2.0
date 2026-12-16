@@ -4479,6 +4479,20 @@ body,
   background-image: url("/public/images/thankyou-banner.webp");
 }
 
+.thankyouBrochureButton {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 32px;
+  background-color: #b26eac;
+  border-radius: 15px;
+  color: #fff !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
 /* NRI-Page */
 
 /* menubar */
