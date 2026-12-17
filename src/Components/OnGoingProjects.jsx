@@ -128,9 +128,9 @@ export default function OngoingProjects() {
                       data-aos-duration="1500"
                     >
                       <img
-                        // onClick={() =>
-                        //   (window.location.href = "/ongoing-projects/nilaya")
-                        // }
+                        onClick={() =>
+                          (window.location.href = "/ongoing-projects/nilaya")
+                        }
                         src={project.projectImage}
                         alt="flats for sale in keelkattalai"
                       />

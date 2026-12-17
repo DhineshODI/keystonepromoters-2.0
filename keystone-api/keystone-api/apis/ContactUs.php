@@ -105,7 +105,7 @@ try {
         $mail->Body = "
             <h3>Hi $name,</h3>
             <p>Thank you for showing interest in our project.</p>
-            <p>The brochure has been downloaded successfully. A copy is also sent to your email for reference.</p>
+            <p>The brochure has been downloaded successfully.</p>
 
             <h3>Your Details:</h3>
             <p><strong>Name:</strong> $name</p>
